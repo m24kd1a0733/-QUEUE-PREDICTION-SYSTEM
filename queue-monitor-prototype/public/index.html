@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Queue Prediction and Crowd Monitoring System</title>
+    <link rel="stylesheet" href="./styles.css?v=4">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar" aria-label="System overview">
+        <div>
+          <p class="eyebrow">Live operations dashboard</p>
+          <h1>Queue Prediction and Crowd Monitoring System</h1>
+        </div>
+        <div class="system-pill" id="systemPill">
+          <span class="status-dot idle" aria-hidden="true"></span>
+          <span id="systemState">Idle</span>
+        </div>
+      </header>
+
+      <section class="workspace-grid" aria-label="Monitoring workspace">
+        <div class="monitor-panel">
+          <div class="feed-header">
+            <div>
+              <p class="eyebrow">Camera feed</p>
+              <h2 id="feedTitle">Awaiting location</h2>
+            </div>
+            <div class="feed-actions" aria-label="Camera controls">
+              <button class="icon-button primary" id="startCamera" type="button" title="Start camera" aria-label="Start camera">
+                <span aria-hidden="true">▶</span>
+              </button>
+              <button class="icon-button" id="startDemo" type="button" title="Run demo feed" aria-label="Run demo feed">
+                <span aria-hidden="true">◆</span>
+              </button>
+              <button class="icon-button danger" id="stopMonitoring" type="button" title="Stop monitoring" aria-label="Stop monitoring">
+                <span aria-hidden="true">■</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="video-stage">
+            <video id="cameraVideo" playsinline muted></video>
+            <canvas id="cameraCanvas" width="1280" height="720" aria-label="Live camera analysis canvas"></canvas>
+            <div class="permission-note" id="permissionNote">
+              Select a location, set a people threshold, then start the camera or demo feed.
+            </div>
+          </div>
+
+          <div class="timeline" aria-label="Queue count history">
+            <canvas id="historyCanvas" width="900" height="150"></canvas>
+          </div>
+        </div>
+
+        <aside class="control-panel" aria-label="Monitoring controls">
+          <section class="panel-section">
+            <div class="section-title">
+              <span class="section-icon" aria-hidden="true">⌖</span>
+              <h2>Setup</h2>
+            </div>
+            <label class="field">
+              <span>Location</span>
+              <input id="locationInput" list="locations" placeholder="Example: Chennai Central Gate 2" autocomplete="off">
+              <datalist id="locations">
+                <option value="Office reception"></option>
+                <option value="Airport security queue"></option>
+                <option value="Temple entrance"></option>
+                <option value="Hospital registration desk"></option>
+                <option value="Bank service counter"></option>
+                <option value="Railway station ticket counter"></option>
+                <option value="Police station front desk"></option>
+              </datalist>
+            </label>
+
+            <div class="field-row">
+              <label class="field compact">
+                <span>People threshold</span>
+                <input id="thresholdInput" type="number" min="1" max="99" value="5">
+              </label>
+              <label class="field compact">
+                <span>Sensitivity</span>
+                <input id="sensitivityInput" type="range" min="20" max="90" value="48">
+              </label>
+            </div>
+
+            <label class="field">
+              <span>Alert emails</span>
+              <input id="emailsInput" placeholder="admin@example.com, safety@example.com" autocomplete="off">
+            </label>
+
+            <label class="field message-field">
+              <span>Alert message</span>
+              <textarea id="messageInput" maxlength="240" rows="4">Crowd alert at {location}: {count}/{threshold} people detected. Prediction: {prediction} people.</textarea>
+            </label>
+          </section>
+
+          <section class="metric-grid" aria-label="Queue metrics">
+            <div class="metric-card count-card">
+              <span>Current count</span>
+              <strong id="peopleCount">0</strong>
+            </div>
+            <div class="metric-card">
+              <span>People threshold</span>
+              <strong><span id="thresholdReadout">5</span><small class="metric-unit">people</small></strong>
+            </div>
+            <div class="metric-card">
+              <span>5 min prediction</span>
+              <strong id="predictionReadout">0</strong>
+            </div>
+            <div class="metric-card">
+              <span>Alerts queued</span>
+              <strong id="alertCount">0</strong>
+            </div>
+          </section>
+
+          <section class="panel-section">
+            <div class="section-title">
+              <span class="section-icon" aria-hidden="true">▣</span>
+              <h2>Manual assist</h2>
+            </div>
+            <div class="stepper">
+              <button class="icon-button" id="decreaseOffset" type="button" title="Decrease correction" aria-label="Decrease correction">−</button>
+              <output id="offsetReadout" aria-live="polite">0</output>
+              <button class="icon-button" id="increaseOffset" type="button" title="Increase correction" aria-label="Increase correction">+</button>
+            </div>
+            <button class="wide-button" id="testAlert" type="button">Send test alert</button>
+          </section>
+
+          <section class="panel-section alert-section">
+            <div class="section-title">
+              <span class="section-icon" aria-hidden="true">!</span>
+              <h2>Alert log</h2>
+            </div>
+            <ol class="alert-log" id="alertLog" aria-live="polite"></ol>
+          </section>
+        </aside>
+      </section>
+    </main>
+
+    <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+    <script src="./app.js?v=4"></script>
+  </body>
+</html>

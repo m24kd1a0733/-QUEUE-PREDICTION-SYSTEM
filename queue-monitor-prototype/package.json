@@ -1,0 +1,17 @@
+{
+  "name": "queue-monitor-prototype",
+  "version": "1.0.0",
+  "description": "Web-based Queue Prediction and Crowd Monitoring System prototype",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "queue",
+    "crowd-monitoring",
+    "camera",
+    "prototype"
+  ],
+  "author": "",
+  "license": "MIT"
+}
